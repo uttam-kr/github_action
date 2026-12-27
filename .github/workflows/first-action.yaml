@@ -1,11 +1,12 @@
 name: My First GitHub Actions
 
 on:
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - '.github/workflows/manual-action.yaml' #making sure that changes to manual-action.yaml do not trigger this workflow
+  # push:
+  #   branches:
+  #     - main
+  #   paths-ignore:
+  #     - '.github/workflows/manual-action.yaml'
+  workflow_dispatch:
 
 jobs:
   build:
