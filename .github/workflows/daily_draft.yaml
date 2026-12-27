@@ -1,0 +1,29 @@
+name: Daily Kubernetes X Draft (Gmail)
+
+on:
+  schedule:
+    # 03:30 UTC = 09:00 AM IST
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+jobs:
+  send-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate and email draft via Gmail
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python src/send_draft.py
