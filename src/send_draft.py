@@ -32,7 +32,7 @@ TOPICS = [
 ]
 
 
-def generate_draft()
+def generate_draft():
     day_index = datetime.datetime.now(datetime.timezone.utc).timetuple().tm_yday
     topic = TOPICS[day_index % len(TOPICS)]
 
