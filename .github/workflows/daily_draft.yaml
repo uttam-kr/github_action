@@ -1,4 +1,4 @@
-name: Daily Kubernetes X Draft (Gmail)
+name: Add daily k8s X actions
 
 on:
   schedule:
